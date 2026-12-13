@@ -1,0 +1,48 @@
+<h1>VEX MENU</h1>
+<p>My first menu</p>
+
+<button id="toggleMenu">Open Menu</button>
+
+<div id="menuPopup" class="closed"> 
+  <h2>VEX MENU SETTINGS</h2>
+  <p>Welcome to the menu!</p>
+  <button id="closeMenu">Close Menu</button>
+</div>
+
+<script>
+const button = document.getElementById("toggleMenu")
+const popup = document.getElementById("menuPopup")
+const closeButton = document.getElementById("closeMenu")
+
+button.addEventListener("click", () => {
+      popup.hidden = popup.classList.toggle("closed");
+      });
+
+  closeButton.addEventListener("click", () => {
+    popup.classList.add("closed");
+  });
+</script>
+
+<style>
+#menuPopup {
+  background-color: #241044;
+  color: white;
+  border: 2px solid white;
+  padding: 20px;
+  border-radius: 12px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 200px;
+  box-shadow: 0 0 15px black;
+  transition: opacity 0.2s ease;
+  font-family: Arial, sans-serif;
+}
+
+#menuPopup.closed {
+  opacity: 0;
+  pointer-events: none;
+}
+</style>
